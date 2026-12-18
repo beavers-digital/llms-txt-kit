@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "llms-txt-kit"
+name = "ai-crawler-check"
 version = "0.1.0"
-description = "Generate llms.txt, llms-full.txt and Markdown mirrors for any static site, and check that AI crawlers can actually reach it."
+description = "Check whether AI crawlers can actually reach your site, and generate the llms.txt and Markdown layer they read once they can."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -32,6 +32,7 @@ Issues = "https://github.com/beavers-digital/llms-txt-kit/issues"
 "Live example" = "https://beavers.digital/llms.txt"
 
 [project.scripts]
+ai-crawler-check = "llmstxt_kit.cli:main"
 llms-txt-kit = "llmstxt_kit.cli:main"
 
 [tool.setuptools.packages.find]

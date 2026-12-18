@@ -6,6 +6,7 @@ import argparse
 import json
 import os
 import sys
+from pathlib import Path
 
 from . import __version__
 from .audit import run as run_audit
@@ -106,10 +107,11 @@ def cmd_crawlers(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    invoked = Path(sys.argv[0]).name or "ai-crawler-check"
     p = argparse.ArgumentParser(
-        prog="llms-txt-kit",
-        description="Generate llms.txt and Markdown mirrors for a static site, "
-                    "and check that AI crawlers can actually read it.",
+        prog=invoked,
+        description="Check whether AI crawlers can reach your site, and generate the "
+                    "llms.txt and Markdown layer they read once they can.",
     )
     p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = p.add_subparsers(dest="command", required=True)

@@ -9,11 +9,15 @@ search results and AI answers.
 No dependencies. Python 3.10+. One file in, one command out.
 
 ```bash
-pip install llms-txt-kit
-llms-txt-kit generate ./public --base-url https://example.com
-llms-txt-kit audit    ./public --base-url https://example.com
-llms-txt-kit crawlers https://example.com/
+pip install ai-crawler-check
+
+ai-crawler-check crawlers https://example.com/          # who can actually reach you
+ai-crawler-check audit    ./public --base-url https://example.com
+ai-crawler-check generate ./public --base-url https://example.com
 ```
+
+> The PyPI package is `ai-crawler-check`; the repository keeps the name `llms-txt-kit`.
+> Both `ai-crawler-check` and `llms-txt-kit` are installed as commands and do the same thing.
 
 ---
 
@@ -42,7 +46,7 @@ exactly who gets in.
 ### `generate` — build the AI-readable layer
 
 ```bash
-llms-txt-kit generate ./public \
+ai-crawler-check generate ./public \
   --base-url https://example.com \
   --name "Example Studio" \
   --summary "Portland web studio. Custom sites from \$300, delivered in days." \
@@ -69,7 +73,7 @@ Useful flags: `--dry-run` to preview, `--stdout` to pipe `llms.txt` somewhere el
 ### `audit` — find what is holding the site back
 
 ```bash
-llms-txt-kit audit ./public --base-url https://example.com
+ai-crawler-check audit ./public --base-url https://example.com
 ```
 
 Checks every page for:
@@ -89,7 +93,7 @@ or `--errors-only` to quiet the warnings.
 ### `crawlers` — can AI actually read your site?
 
 ```bash
-llms-txt-kit crawlers https://example.com/ --strict
+ai-crawler-check crawlers https://example.com/ --strict
 ```
 
 ```
@@ -149,9 +153,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install llms-txt-kit
-      - run: llms-txt-kit audit ./public --base-url https://example.com
-      - run: llms-txt-kit generate ./public --base-url https://example.com
+      - run: pip install ai-crawler-check
+      - run: ai-crawler-check audit ./public --base-url https://example.com
+      - run: ai-crawler-check generate ./public --base-url https://example.com
 ```
 
 Run `crawlers --strict` on a schedule rather than on push — a CDN setting can change
@@ -174,7 +178,7 @@ Treat `llms.txt` as making your facts quotable, not as a ranking trick.
 ## Install
 
 ```bash
-pip install llms-txt-kit
+pip install ai-crawler-check
 ```
 
 Or run from a checkout with no install at all:
