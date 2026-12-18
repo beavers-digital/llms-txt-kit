@@ -1,5 +1,10 @@
 # llms-txt-kit
 
+[![PyPI](https://img.shields.io/pypi/v/ai-crawler-check)](https://pypi.org/project/ai-crawler-check/)
+[![Python](https://img.shields.io/pypi/pyversions/ai-crawler-check)](https://pypi.org/project/ai-crawler-check/)
+[![CI](https://github.com/beavers-digital/llms-txt-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/beavers-digital/llms-txt-kit/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **Make a static site readable by AI assistants — and find out whether they can reach it at all.**
 
 Generates [`llms.txt`](https://llmstxt.org/), `llms-full.txt` and clean Markdown mirrors
