@@ -7,7 +7,7 @@ name = "llms-txt-kit"
 version = "0.1.0"
 description = "Generate llms.txt, llms-full.txt and Markdown mirrors for any static site, and check that AI crawlers can actually reach it."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Beavers Digital", email = "inbox@beavers.digital" }]
 keywords = ["llms.txt", "GEO", "generative engine optimization", "SEO", "AI crawlers", "static site", "markdown"]
@@ -17,6 +17,10 @@ classifiers = [
   "Intended Audience :: Developers",
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
   "Topic :: Internet :: WWW/HTTP :: Site Management",
   "Topic :: Text Processing :: Markup :: HTML",
 ]
@@ -35,4 +39,4 @@ include = ["llmstxt_kit*"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py39"
+target-version = "py310"

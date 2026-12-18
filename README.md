@@ -6,7 +6,7 @@ Generates [`llms.txt`](https://llmstxt.org/), `llms-full.txt` and clean Markdown
 for any static site. Then audits the site for the things that quietly keep it out of
 search results and AI answers.
 
-No dependencies. Python 3.9+. One file in, one command out.
+No dependencies. Python 3.10+. One file in, one command out.
 
 ```bash
 pip install llms-txt-kit
@@ -185,7 +185,7 @@ cd llms-txt-kit
 python -m llmstxt_kit generate ./site --base-url https://example.com
 ```
 
-Python 3.9 or newer. No third-party dependencies, by design — this runs in CI without a
+Python 3.10 or newer. No third-party dependencies, by design — this runs in CI without a
 lockfile and without a supply chain.
 
 ---

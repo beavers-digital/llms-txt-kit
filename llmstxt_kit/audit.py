@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import re
+from itertools import pairwise
 from dataclasses import dataclass
 
 from .extract import Page
@@ -73,7 +74,7 @@ def _check_headings(pages: list[Page]) -> list[Finding]:
         elif len(h1s) > 1:
             out.append(Finding("warn", p.path, "h1-multiple", f"{len(h1s)} <h1> elements"))
         levels = [lv for lv, _ in p.headings]
-        for prev, cur in zip(levels, levels[1:]):
+        for prev, cur in pairwise(levels):
             if cur - prev > 1:
                 out.append(
                     Finding("info", p.path, "heading-jump", f"heading jumps h{prev} -> h{cur}")
