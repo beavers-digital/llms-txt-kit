@@ -5,8 +5,8 @@ from __future__ import annotations
 import json
 import os
 import re
-from itertools import pairwise
 from dataclasses import dataclass
+from itertools import pairwise
 
 from .extract import Page
 from .generate import SiteConfig, load_pages, url_for
