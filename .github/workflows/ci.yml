@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # AI crawler policies change without a deploy — check weekly.
+    - cron: "0 9 * * 1"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest ruff
+          pip install -e .
+      - name: Lint
+        run: ruff check llmstxt_kit tests
+      - name: Test
+        run: python -m pytest tests/ -q
+      - name: Smoke test the CLI
+        run: |
+          llms-txt-kit --version
+          llms-txt-kit generate tests/fixtures --base-url https://example.com --dry-run
+          llms-txt-kit audit tests/fixtures --base-url https://example.com || true
